@@ -1,13 +1,14 @@
 import { auth } from "@/src/firebaseConfig";
+import { router } from "expo-router";
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { useState } from "react";
 import {
-    Alert,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  Alert,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from "react-native";
 
 export default function RegisterScreen() {
@@ -37,6 +38,7 @@ const onRegisterPress = async () => {
 
     console.log("Registered user:", userCredential.user.uid);
     Alert.alert("Success", "Account created! You can now log in.");
+    router.replace("/");
   } catch (error: any) {
     console.log("Register error", error);
     Alert.alert("Registration failed", error.message);

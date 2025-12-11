@@ -1,42 +1,72 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+// app/_layout.tsx
+import { auth } from "@/src/firebaseConfig";
+import { Redirect, Stack, usePathname } from "expo-router";
+import { onAuthStateChanged, User } from "firebase/auth";
+import { useEffect, useState } from "react";
+import { ActivityIndicator, View } from "react-native";
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+export default function RootLayout() {
+  const [user, setUser] = useState<User | null>(auth.currentUser);
+  const [loading, setLoading] = useState(true);
+  const pathname = usePathname();
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (u) => {
+      setUser(u);
+      setLoading(false);
+    });
+    return unsubscribe;
+  }, []);
 
+  if (loading) {
+    // Simple loading screen while we figure out if user is logged in
+    return (
+      <View
+        style={{
+          flex: 1,
+          justifyContent: "center",
+          alignItems: "center",
+          backgroundColor: "#000",
+        }}
+      >
+        <ActivityIndicator />
+      </View>
+    );
+  }
+
+  const isAuthRoute = pathname === "/login" || pathname === "/register";
+
+  // Not logged in → always send to /login (unless already there)
+  if (!user && !isAuthRoute) {
+    return <Redirect href="/login" />;
+  }
+
+  // Logged in but on login/register → push them to the main app
+  if (user && isAuthRoute) {
+    return <Redirect href="/" />;
+  }
+
+  // Normal navigation: show stack
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
-      <Tabs.Screen
-        name="index"
+    <Stack>
+      <Stack.Screen
+        name="(tabs)"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          headerShown: false,
         }}
       />
-      <Tabs.Screen
-        name="events"
+      <Stack.Screen
+        name="login"
         options={{
-          title: 'Events',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: "Login",
         }}
       />
-      <Tabs.Screen
-        name="invitations"
+      <Stack.Screen
+        name="register"
         options={{
-          title: 'Invitations',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: "Register",
         }}
       />
-    </Tabs>
+    </Stack>
   );
 }
