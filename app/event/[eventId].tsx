@@ -1,3 +1,4 @@
+import { auth, db } from "@/src/firebaseConfig";
 import { useLocalSearchParams } from "expo-router";
 import {
   addDoc,
@@ -9,8 +10,9 @@ import {
   setDoc,
   updateDoc
 } from "firebase/firestore";
-import { auth, db } from "../../src/firebaseConfig";
 
+import { colors } from "@/src/theme";
+import { EventData, Rsvp, RsvpStatus, WishlistItem } from "@/src/types";
 import * as Clipboard from "expo-clipboard";
 import { useEffect, useState } from "react";
 import {
@@ -23,8 +25,6 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { colors } from "../../src/theme";
-import { EventData, Rsvp, RsvpStatus, WishlistItem } from "../../src/types";
 
 
 export default function EventDetailsScreen() {

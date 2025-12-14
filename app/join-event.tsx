@@ -1,22 +1,22 @@
+import { auth, db } from "@/src/firebaseConfig";
 import { useRouter } from "expo-router";
 import {
-    collection,
-    doc,
-    getDocs,
-    query,
-    setDoc,
-    where,
+  collection,
+  doc,
+  getDocs,
+  query,
+  setDoc,
+  where,
 } from "firebase/firestore";
 import { useState } from "react";
 import {
-    Alert,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  Alert,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from "react-native";
-import { auth, db } from "../src/firebaseConfig";
 
 export default function JoinEventScreen() {
   const [code, setCode] = useState("");

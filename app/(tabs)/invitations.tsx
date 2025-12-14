@@ -1,24 +1,24 @@
+import { auth, db } from "@/src/firebaseConfig";
+import { colors } from "@/src/theme";
+import { RsvpStatus } from "@/src/types";
 import { Link } from "expo-router";
 import { onAuthStateChanged } from "firebase/auth";
 import {
-    collectionGroup,
-    getDoc,
-    getDocs,
-    query,
-    where,
+  collectionGroup,
+  getDoc,
+  getDocs,
+  query,
+  where,
 } from "firebase/firestore";
 import { useEffect, useState } from "react";
 import {
-    ActivityIndicator,
-    Alert,
-    ScrollView,
-    StyleSheet,
-    Text,
-    View,
+  ActivityIndicator,
+  Alert,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
 } from "react-native";
-import { auth, db } from "../../src/firebaseConfig";
-import { colors } from "../../src/theme";
-import { RsvpStatus } from "../../src/types";
 
 
 type Invitation = {

@@ -1,11 +1,11 @@
 // app/_layout.tsx
 import { auth } from "@/src/firebaseConfig";
-import { Redirect, Stack, usePathname } from "expo-router";
+import { Redirect, Tabs, usePathname } from "expo-router";
 import { onAuthStateChanged, User } from "firebase/auth";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, View } from "react-native";
 
-export default function RootLayout() {
+export default function TabsLayout() {
   const [user, setUser] = useState<User | null>(auth.currentUser);
   const [loading, setLoading] = useState(true);
   const pathname = usePathname();
@@ -33,6 +33,7 @@ export default function RootLayout() {
       </View>
     );
   }
+  
 
   const isAuthRoute = pathname === "/login" || pathname === "/register";
 
@@ -43,30 +44,28 @@ export default function RootLayout() {
 
   // Logged in but on login/register → push them to the main app
   if (user && isAuthRoute) {
-    return <Redirect href="/" />;
+    return <Redirect href="/home" />;
   }
 
   // Normal navigation: show stack
   return (
-    <Stack>
-      <Stack.Screen
-        name="(tabs)"
-        options={{
-          headerShown: false,
-        }}
+    <Tabs>
+      <Tabs.Screen
+        name="home"
+        options={{title: "Home"  }}
       />
-      <Stack.Screen
-        name="login"
-        options={{
-          title: "Login",
-        }}
+      <Tabs.Screen
+        name="events"
+        options={{ title: "Events" }}
       />
-      <Stack.Screen
-        name="register"
-        options={{
-          title: "Register",
-        }}
+      <Tabs.Screen
+        name="invitations"
+        options={{ title: "Invitations" }}
       />
-    </Stack>
+      <Tabs.Screen
+        name="profile"
+        options={{ title: "Profile" }}
+      />
+    </Tabs>
   );
 }

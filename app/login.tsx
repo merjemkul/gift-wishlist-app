@@ -1,6 +1,7 @@
+import { auth } from "@/src/firebaseConfig";
 import { router } from "expo-router";
 import { signInWithEmailAndPassword } from "firebase/auth";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   Alert,
   StyleSheet,
@@ -9,26 +10,15 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { auth } from "../src/firebaseConfig";
 
 export default function LoginScreen() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  useEffect(() => {
-    if (auth.currentUser) {
-      router.replace("/(tabs)/events");
-    }
-  }, []);
-
 const handleLogin = async () => {
   try {
     await signInWithEmailAndPassword(auth, email, password);
-
-    // Optional: remove temporary success popup
-    // Alert.alert("Success", "Logged in!");
-
-    router.replace("/(tabs)/events");      // 👈 redirect user to home tabs
+    router.replace("/home");      // redirect user to home tab
   } catch (error) {
     Alert.alert("Error", "Login failed. Please check credentials.");
   }

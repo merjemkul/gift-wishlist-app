@@ -1,3 +1,5 @@
+import { auth, db } from "@/src/firebaseConfig";
+import { colors } from "@/src/theme";
 import { Link } from "expo-router";
 import { onAuthStateChanged } from "firebase/auth";
 import {
@@ -20,8 +22,6 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { auth, db } from "../../src/firebaseConfig";
-import { colors } from "../../src/theme";
 
 
 type EventItem = {
